@@ -1,37 +1,74 @@
-# Multi-stage Dockerfile untuk KKNHub Laravel 11 Production di AWS EC2
+# Multi-stage Dockerfile untuk KKNHub Laravel Production di Render.com & PostgreSQL
 FROM php:8.3-fpm-alpine AS base
 
-# Install system dependencies & PHP extensions
+# Install system dependencies & PostgreSQL development libraries
 RUN apk add --no-cache \
     nginx \
     curl \
+    postgresql-dev \
+    postgresql-client \
     libpng-dev \
     libxml2-dev \
+    libzip-dev \
     zip \
     unzip \
     git \
     oniguruma-dev \
     supervisor \
-    && docker-php-ext-install pdo pdo_mysql mbstring exif pcntl bcmath gd
+    icu-dev \
+    && docker-php-ext-configure intl \
+    && docker-php-ext-install \
+        pdo \
+        pdo_pgsql \
+        pdo_mysql \
+        mbstring \
+        exif \
+        pcntl \
+        bcmath \
+        gd \
+        zip \
+        intl \
+        opcache
 
 # Install Composer
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
-# Salin source code
+# Salin konfigurasi dependensi composer untuk memanfaatkan Docker layer cache
+COPY composer.json composer.lock ./
+
+# Install dependensi PHP tanpa dev dependencies
+RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction
+
+# Salin seluruh kode proyek
 COPY . /var/www/html
 
-# Set permission storage & bootstrap cache
+# Generate optimized authoritative classmap
+RUN composer dump-autoload --optimize --no-dev --classmap-authoritative
+
+# Konfigurasi OPcache produksi
+COPY docker/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
+
+# Konfigurasi batas upload PHP
+RUN echo "upload_max_filesize = 15M" > /usr/local/etc/php/conf.d/uploads.ini \
+    && echo "post_max_size = 20M" >> /usr/local/etc/php/conf.d/uploads.ini \
+    && echo "memory_limit = 256M" >> /usr/local/etc/php/conf.d/uploads.ini
+
+# Konfigurasi Nginx & Supervisor
+COPY docker/nginx.conf /etc/nginx/http.d/default.conf
+COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+
+# Skrip Entrypoint
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+# Atur kepemilikan folder storage & bootstrap cache
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
-# Konfigurasi Nginx
-COPY docker/nginx.conf /etc/nginx/http.d/default.conf
+EXPOSE 80 10000
 
-# Konfigurasi Supervisor (menjalankan Nginx, PHP-FPM, dan Laravel Queue/Schedule Worker)
-COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
-
-EXPOSE 80
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]

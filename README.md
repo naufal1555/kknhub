@@ -130,7 +130,7 @@ cd kknhub
 # 2. Gandakan konfigurasi environment
 cp .env.example .env
 
-# 3. Jalankan container aplikasi
+# 3. Jalankan container aplikasi (PostgreSQL 16 + Laravel App)
 docker compose up -d --build
 
 # 4. Generate key & migrasi database di dalam container
@@ -138,6 +138,23 @@ docker compose exec app php artisan key:generate
 docker compose exec app php artisan migrate --seed
 ```
 Aplikasi dapat diakses di: **http://localhost:8000**
+
+---
+
+## Panduan Deployment ke Render.com (1-Click Blueprint)
+
+Aplikasi KKNHub telah dilengkapi dengan berkas *Infrastructure as Code* `render.yaml` untuk *deployment* otomatis satu-klik ke **Render.com** menggunakan **Managed PostgreSQL**:
+
+### Langkah Deployment di Render:
+1. Hubungkan akun GitHub Anda ke [Render.com Dashboard](https://dashboard.render.com).
+2. Klik tombol **New +** di pojok kanan atas, lalu pilih **Blueprint**.
+3. Pilih repositori `naufal1555/kknhub`.
+4. Render akan secara otomatis mendeteksi berkas `render.yaml` dan menyiapkan dua layanan:
+   - **kknhub-postgres**: Layanan basis data terkelola PostgreSQL (Region: Singapore untuk latensi rendah < 25ms).
+   - **kknhub-web**: Layanan web berbasis Docker (PHP 8.3 FPM + Nginx + Zend OPcache + Persistent Disk 1GB untuk CV/portofolio PDF).
+5. Klik **Apply**.
+6. Render akan membangun kontainer Docker, mengompilasi cache OPcache, menjalankan migrasi database PostgreSQL, dan mengisi data akun awal (*seeder*) secara otomatis melalui `docker/entrypoint.sh`.
+7. Setelah selesai, tautan web publik ber-SSL (HTTPS) siap digunakan dan diuji oleh dosen maupun rekan tim.
 
 ---
 
