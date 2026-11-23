@@ -149,7 +149,7 @@ Deployment memakai **Render.com** sebagai platform cloud, **Docker** sebagai run
 
 | Komponen | Teknologi | Keterangan |
 | --- | --- | --- |
-| Application server | Render Web Service (Docker) | PHP 8.3-FPM + Nginx + OPcache, dijalankan supervisord |
+| Application server | Render Web Service (Docker) | PHP 8.5-FPM + Nginx + OPcache, dijalankan supervisord |
 | Basis data | Managed PostgreSQL | Render Postgres atau Neon, diakses lewat `DATABASE_URL` |
 | Penyimpanan berkas | Cloudflare R2 / Backblaze B2 (S3 API) | Wajib: filesystem container Render bersifat sementara |
 | Sumber kode | GitHub `naufal1555/kknhub` | Auto-deploy dari branch yang dipilih |

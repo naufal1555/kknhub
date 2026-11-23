@@ -1,5 +1,5 @@
 # Multi-stage Dockerfile untuk KKNHub Laravel Production di Render.com & PostgreSQL
-FROM php:8.3-fpm-alpine AS base
+FROM php:8.5-fpm-alpine AS base
 
 # Install system dependencies & PostgreSQL development libraries
 RUN apk add --no-cache \
