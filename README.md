@@ -2,7 +2,7 @@
 
 KKNHub adalah sistem informasi berbasis cloud untuk manajemen pendaftaran terbuka (*Open Recruitment / OPREC*) anggota tim Kuliah Kerja Nyata Pembelajaran Pemberdayaan Masyarakat (KKN-PPM) Universitas Gadjah Mada.
 
-Aplikasi ini dibangun menggunakan arsitektur modern berbasis **Laravel 12**, **Tailwind CSS**, dan **Docker**, serta dirancang *cloud-ready* untuk kemudahan *deployment* ke **Amazon Web Services (AWS)** (Amazon ECS/EC2, AWS RDS MySQL 8.0, dan AWS S3 Private Storage dengan Temporary Pre-signed URLs).
+Aplikasi ini dibangun menggunakan arsitektur modern berbasis **Laravel 13**, **Blade + Tailwind CSS**, dan **Docker**, serta dirancang *cloud-ready* untuk kemudahan *deployment* ke **Render.com** (Docker Web Service, Managed PostgreSQL, dan object storage S3-compatible untuk berkas privat dengan *Temporary Pre-signed URLs*).
 
 ---
 
@@ -141,20 +141,127 @@ Aplikasi dapat diakses di: **http://localhost:8000**
 
 ---
 
-## Panduan Deployment ke Render.com (1-Click Blueprint)
+## Panduan Deployment ke Render.com (Docker + PostgreSQL)
 
-Aplikasi KKNHub telah dilengkapi dengan berkas *Infrastructure as Code* `render.yaml` untuk *deployment* otomatis satu-klik ke **Render.com** menggunakan **Managed PostgreSQL**:
+Deployment memakai **Render.com** sebagai platform cloud, **Docker** sebagai runtime (Render tidak menyediakan runtime PHP native), **PostgreSQL** sebagai basis data, dan **object storage S3-compatible** (Cloudflare R2 atau Backblaze B2) untuk menyimpan berkas CV/portofolio.
 
-### Langkah Deployment di Render:
-1. Hubungkan akun GitHub Anda ke [Render.com Dashboard](https://dashboard.render.com).
-2. Klik tombol **New +** di pojok kanan atas, lalu pilih **Blueprint**.
-3. Pilih repositori `naufal1555/kknhub`.
-4. Render akan secara otomatis mendeteksi berkas `render.yaml` dan menyiapkan dua layanan:
-   - **kknhub-postgres**: Layanan basis data terkelola PostgreSQL (Region: Singapore untuk latensi rendah < 25ms).
-   - **kknhub-web**: Layanan web berbasis Docker (PHP 8.3 FPM + Nginx + Zend OPcache + Persistent Disk 1GB untuk CV/portofolio PDF).
-5. Klik **Apply**.
-6. Render akan membangun kontainer Docker, mengompilasi cache OPcache, menjalankan migrasi database PostgreSQL, dan mengisi data akun awal (*seeder*) secara otomatis melalui `docker/entrypoint.sh`.
-7. Setelah selesai, tautan web publik ber-SSL (HTTPS) siap digunakan dan diuji oleh dosen maupun rekan tim.
+### Ringkasan arsitektur
+
+| Komponen | Teknologi | Keterangan |
+| --- | --- | --- |
+| Application server | Render Web Service (Docker) | PHP 8.3-FPM + Nginx + OPcache, dijalankan supervisord |
+| Basis data | Managed PostgreSQL | Render Postgres atau Neon, diakses lewat `DATABASE_URL` |
+| Penyimpanan berkas | Cloudflare R2 / Backblaze B2 (S3 API) | Wajib: filesystem container Render bersifat sementara |
+| Sumber kode | GitHub `naufal1555/kknhub` | Auto-deploy dari branch yang dipilih |
+
+### Prasyarat
+
+1. Akun **Render** ([dashboard.render.com](https://dashboard.render.com)).
+2. Akun **Cloudflare** (menu R2) atau **Backblaze B2** untuk bucket penyimpanan.
+3. Akses ke repositori GitHub proyek.
+
+### Dependency yang sudah disiapkan di dalam repo
+
+| Berkas | Fungsi |
+| --- | --- |
+| `render.yaml` | Infrastructure as Code: mendefinisikan web service + database + env var |
+| `Dockerfile` | Build image production: `composer install`, ekstensi `pdo_pgsql`/`intl`/`zip`/`opcache`, batas upload 15M |
+| `docker/entrypoint.sh` | Menyesuaikan port Nginx ke `$PORT`, `storage:link`, cache config/rute/view, migrasi + seeder otomatis |
+| `docker/nginx.conf` | Konfigurasi Nginx (root `public/`, `client_max_body_size 25M`) |
+| `docker/supervisord.conf` | Menjalankan PHP-FPM + Nginx dalam satu container |
+| `docker/opcache.ini` | Konfigurasi OPcache production |
+| `.dockerignore` | Mengecualikan `vendor`, `node_modules`, `.env`, `tests` dari build context |
+| `config/filesystems.php` | Disk `s3` membaca `AWS_*` env (dipakai `DocumentStorageService`) |
+
+### Langkah deployment
+
+1. Hubungkan akun GitHub ke **Render Dashboard**.
+2. Klik **New +** → pilih **Blueprint**.
+3. Pilih repositori `naufal1555/kknhub` dan branch yang berisi konfigurasi deploy.
+4. Render membaca `render.yaml` dan menyiapkan dua layanan:
+   - **kknhub-postgres** — PostgreSQL terkelola, region Singapore.
+   - **kknhub-web** — web service berbasis Docker, region Singapore, plan free.
+5. Isi empat nilai rahasia yang diminta Render (lihat tabel env var di bawah).
+6. Klik **Apply**. Build pertama memakan waktu 5–10 menit karena kompilasi ekstensi PHP dan `composer install`.
+7. `docker/entrypoint.sh` otomatis menjalankan `storage:link`, cache config/rute/view, `migrate --force`, dan `db:seed --force` setiap container start. Seeder idempoten (`firstOrCreate`), aman dijalankan berulang.
+8. Setelah status **Live**, aplikasi dapat diakses di `https://<nama-service>.onrender.com`.
+
+### Variabel environment
+
+Diisi di dashboard Render (bukan di file `.env` yang ter-commit).
+
+| Variabel | Nilai | Sumber |
+| --- | --- | --- |
+| `APP_ENV` | `production` | `render.yaml` |
+| `APP_DEBUG` | `false` | `render.yaml` |
+| `APP_KEY` | dibuat otomatis | `generateValue: true` |
+| `DATABASE_URL` | connection string | `fromDatabase` (otomatis) |
+| `DB_CONNECTION` | `pgsql` | `render.yaml` |
+| `SESSION_DRIVER` | `database` | `render.yaml` |
+| `CACHE_STORE` | `database` | `render.yaml` |
+| `QUEUE_CONNECTION` | `sync` | `render.yaml` |
+| `FILESYSTEM_DISK` | `s3` | `render.yaml` |
+| `AWS_ACCESS_KEY_ID` | *Access Key ID* bucket | **manual** (`sync: false`) |
+| `AWS_SECRET_ACCESS_KEY` | *Secret Access Key* bucket | **manual** (`sync: false`) |
+| `AWS_BUCKET` | nama bucket | **manual** (`sync: false`) |
+| `AWS_ENDPOINT` | `https://<ACCOUNT_ID>.r2.cloudflarestorage.com` | **manual** (`sync: false`) |
+| `AWS_DEFAULT_REGION` | `auto` (khusus R2) | `render.yaml` |
+| `AWS_USE_PATH_STYLE_ENDPOINT` | `true` | `render.yaml` |
+
+Catatan penting:
+
+- `SESSION_DRIVER` dan `CACHE_STORE` **harus** `database`. Filesystem container Render bersifat sementara, sehingga session berbasis file akan hilang setiap redeploy (pengguna ter-logout sendiri).
+- `FILESYSTEM_DISK` **harus** `s3`. Tanpa ini seluruh CV/portofolio hilang saat redeploy, karena plan free Render tidak menyediakan persistent disk.
+- Jangan memakai `APP_KEY` yang tertulis di `docker-compose.yml` — nilai itu sudah ada di repositori publik.
+- **Jangan pernah menuliskan kredensial bucket, `APP_KEY`, atau connection string ke dalam repositori.** Simpan hanya di dashboard Render atau di `.env` lokal yang tidak ter-track git.
+
+### Opsi basis data: Render Postgres atau Neon
+
+**Opsi A — Render Postgres (bawaan `render.yaml`)**
+
+- Paling praktis: dibuat otomatis, `DATABASE_URL` terisi sendiri lewat `fromDatabase`.
+- Plan free **kedaluwarsa 30 hari** setelah dibuat, ditambah masa tenggang 14 hari, setelah itu basis data dihapus permanen.
+- Pilih opsi ini bila tugas/demo selesai dalam satu bulan.
+
+**Opsi B — Neon (disarankan untuk jangka panjang)**
+
+- Free tier tidak kedaluwarsa, kuota ±0,5 GB — cukup untuk proyek sebesar ini.
+- Langkah penggantian:
+  1. Buat proyek di [neon.tech](https://neon.tech), salin **connection string** (`postgresql://user:pass@host/db?sslmode=require`).
+  2. Hapus seluruh blok `databases:` dari `render.yaml`.
+  3. Hapus entri `DATABASE_URL` yang memakai `fromDatabase`, ganti dengan `sync: false`.
+  4. Isi `DATABASE_URL` tersebut secara manual di dashboard Render.
+  5. Deploy ulang. `config/database.php` sudah membaca `DB_URL` lalu `DATABASE_URL`, jadi tidak ada perubahan kode.
+- Jangan lupa `?sslmode=require` pada connection string Neon; tanpa itu koneksi ditolak.
+
+### Batasan plan free Render
+
+- Web service **tidur setelah 15 menit** tanpa trafik; permintaan pertama setelahnya butuh ±1 menit untuk bangun. Hangatkan URL sebelum demo atau penilaian.
+- Kuota 750 jam instance per bulan (cukup untuk satu service yang selalu hidup).
+- RAM 512 MB, CPU 0,1 — cukup untuk aplikasi ini, tapi build pertama relatif lambat.
+- Tidak ada persistent disk; seluruh berkas harus berada di object storage.
+
+### Verifikasi setelah deploy
+
+1. `https://<service>.onrender.com/up` → HTTP 200 (health check Laravel dan Render).
+2. `/catalog` → katalog tim tampil beserta filter lokasi (membuktikan koneksi PostgreSQL).
+3. Login `admin@ugm.ac.id` / `password123` → dashboard admin (membuktikan session tersimpan di database).
+4. Login `mhs.bebas@ugm.ac.id` → ajukan lamaran + unggah CV PDF → klik tombol unduh → berkas terbuka lewat pre-signed URL (membuktikan bucket terhubung).
+5. Login `pic.kkn@ugm.ac.id` → **Accept** pelamar → kuota divisi berkurang, lamaran lain berstatus ter-cancel (membuktikan perbaikan kompatibilitas PostgreSQL).
+6. Jalankan **Manual Deploy** sekali lagi → data dan berkas CV tetap ada (membuktikan tidak ada yang bergantung pada filesystem sementara).
+
+### Troubleshooting umum
+
+| Gejala | Penyebab | Solusi |
+| --- | --- | --- |
+| Build gagal di `composer install` | `composer.lock` tidak cocok dengan `composer.json` | Jalankan `composer update --lock` lalu commit |
+| Aplikasi 502 / port tidak merespons | Nginx tidak mendengarkan `$PORT` | Pastikan `docker/entrypoint.sh` menjalankan `sed` pada `listen 80;` |
+| Upload CV gagal, `AccessDenied` | Kunci salah, atau token tidak diberi izin pada bucket | Buat ulang token R2: *Object Read & Write*, batasi ke bucket yang dipakai |
+| Upload gagal, `SignatureDoesNotMatch` | `AWS_ACCESS_KEY_ID` tertukar dengan Account ID, atau region bukan `auto` | Periksa ulang nilai env; Access Key ID ≠ Account ID |
+| Unduh CV `401 Unauthorized` | Pre-signed URL dibuat dengan kunci berbeda | Pastikan `AWS_*` di Render identik dengan saat berkas diunggah |
+| Pengguna ter-logout setelah redeploy | `SESSION_DRIVER` bukan `database` | Set `SESSION_DRIVER=database` |
+| Data hilang setelah redeploy | `FILESYSTEM_DISK` bukan `s3` | Set `FILESYSTEM_DISK=s3` dan isi `AWS_*` |
+| Tombol Accept pelamar error 500 | PostgreSQL menolak `FOR UPDATE` pada query agregat | Sudah diperbaiki di `ApplicationSelectionService` (lihat riwayat commit) |
 
 ---
 
@@ -169,7 +276,7 @@ Aplikasi dilengkapi dengan rangkaian pengujian komprehensif (*Unit & Feature Tes
 # Atau menggunakan Artisan test runner
 php artisan test
 ```
-**Status Pengujian**: `38 tests, 136 assertions` — 100% Lulus.
+**Status Pengujian**: `40 tests, 144 assertions` — 100% Lulus (SQLite maupun PostgreSQL).
 
 ---
 
