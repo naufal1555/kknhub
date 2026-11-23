@@ -7,7 +7,8 @@ services:
     plan: free
     region: singapore
     autoDeploy: true
-    healthCheckPath: /
+    # /up adalah health check bawaan Laravel (route health), lebih ringan dari /
+    healthCheckPath: /up
     envVars:
       - key: APP_NAME
         value: KKNHub
@@ -22,6 +23,14 @@ services:
           property: host
       - key: APP_KEY
         generateValue: true
+      - key: APP_LOCALE
+        value: id
+      - key: APP_FALLBACK_LOCALE
+        value: id
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: error
       - key: DB_CONNECTION
         value: pgsql
       - key: DATABASE_URL
@@ -32,21 +41,36 @@ services:
         value: "true"
       - key: RUN_SEEDERS
         value: "true"
+      # Session & cache disimpan di PostgreSQL: filesystem container Render
+      # bersifat sementara, session berbasis file akan hilang setiap redeploy.
       - key: SESSION_DRIVER
-        value: file
+        value: database
       - key: CACHE_STORE
-        value: file
+        value: database
       - key: QUEUE_CONNECTION
         value: sync
+      # Berkas CV/portofolio disimpan di bucket S3-compatible (Cloudflare R2).
+      # Tidak memakai persistent disk karena tidak tersedia di plan free Render.
       - key: FILESYSTEM_DISK
-        value: public
-    disk:
-      name: kknhub-storage
-      mountPath: /var/www/html/storage/app/public
-      sizeGB: 1
+        value: s3
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_DEFAULT_REGION
+        value: auto
+      - key: AWS_BUCKET
+        sync: false
+      - key: AWS_ENDPOINT
+        sync: false
+      - key: AWS_USE_PATH_STYLE_ENDPOINT
+        value: "true"
 
 databases:
   # Managed PostgreSQL Service KKNHub
+  # CATATAN: plan free Render Postgres kedaluwarsa 30 hari setelah dibuat
+  # (+14 hari grace sebelum dihapus). Untuk demo jangka panjang, pakai Neon
+  # dan hapus blok ini, lalu isi DATABASE_URL manual di dashboard.
   - name: kknhub-postgres
     databaseName: kknhub
     user: kknhub_user

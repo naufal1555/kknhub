@@ -42,10 +42,13 @@ class ApplicationSelectionService
             // 4. Pessimistic lock pada divisi untuk mengunci kuota
             $division = Division::where('id', $application->division_id)->lockForUpdate()->firstOrFail();
 
-            // 5. Hitung jumlah kandidat yang telah berstatus accepted pada divisi ini
+            // 5. Hitung jumlah kandidat yang telah berstatus accepted pada divisi ini.
+            //    CATATAN PORTABILITAS: PostgreSQL menolak FOR UPDATE pada query aggregate
+            //    ("FOR UPDATE is not allowed with aggregate functions"), sedangkan MySQL mengizinkannya.
+            //    Penguncian baris divisi di langkah 4 sudah men-serialisasi transaksi untuk divisi ini,
+            //    sehingga penghitungan di bawah aman tanpa lockForUpdate tambahan.
             $acceptedCount = Application::where('division_id', $division->id)
                 ->where('status', 'accepted')
-                ->lockForUpdate()
                 ->count();
 
             // 6. Pencegahan Over-Quota (FR-07 & Section 3.2 PRD)
