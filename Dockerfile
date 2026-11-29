@@ -5,8 +5,7 @@ FROM php:8.5-fpm-alpine AS base
 RUN apk add --no-cache \
     nginx \
     curl \
-    postgresql-dev \
-    postgresql-client \
+    libpq-dev \
     libpng-dev \
     libxml2-dev \
     libzip-dev \
