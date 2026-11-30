@@ -274,18 +274,53 @@
         @yield('content')
     </main>
 
-    <!-- Footer Resmi UGM -->
-    <footer class="bg-[#052942] text-slate-400 text-xs py-8 border-t border-white/10 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <img src="/images/ugm-logo-white.svg" alt="Universitas Gadjah Mada" class="h-9 w-auto object-contain opacity-90">
-                <div class="border-l border-white/20 pl-3">
-                    <div class="font-heading font-bold text-white text-sm">Direktorat Pengabdian kepada Masyarakat</div>
-                    <div class="text-[11px] text-slate-400">Universitas Gadjah Mada - Bulaksumur, D.I. Yogyakarta 55281</div>
+    <!-- Footer Resmi UGM & Narahubung -->
+    <footer id="kontak-kkn" class="scroll-mt-24 bg-[#052942] text-slate-400 text-xs py-10 border-t border-white/10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <img src="/images/ugm-logo-white.svg" alt="Universitas Gadjah Mada" class="h-10 w-auto object-contain opacity-95">
+                        <div class="border-l border-white/20 pl-3">
+                            <div class="font-heading font-bold text-white text-sm">Direktorat Pengabdian kepada Masyarakat</div>
+                            <div class="text-[11px] text-slate-400 font-sans">Universitas Gadjah Mada</div>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 text-xs font-sans leading-relaxed">
+                        Pusat pengelolaan dan penyelenggaraan Kuliah Kerja Nyata Pembelajaran Pemberdayaan Masyarakat (KKN-PPM) Universitas Gadjah Mada.
+                    </p>
+                </div>
+
+                <div class="md:col-span-4 space-y-2 font-sans">
+                    <div class="font-heading font-bold text-white text-xs uppercase tracking-wider">
+                        Sekretariat & Alamat
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Gedung Pusat UGM, Sayap Barat Lantai 2<br>
+                        Bulaksumur, Caturtunggal, Depok, Sleman<br>
+                        D.I. Yogyakarta 55281, Indonesia
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-2 font-sans">
+                    <div class="font-heading font-bold text-white text-xs uppercase tracking-wider">
+                        Narahubung & Bantuan
+                    </div>
+                    <div class="text-xs space-y-1">
+                        <div>Email: <a href="mailto:kkn@ugm.ac.id" class="text-amber-300 hover:underline">kkn@ugm.ac.id</a></div>
+                        <div>Telepon: (0274) 6492599</div>
+                        <div>Jam Layanan: Senin - Jumat, 08.00 - 16.00 WIB</div>
+                    </div>
                 </div>
             </div>
-            <div class="text-center md:text-right text-[11px] text-slate-400 font-sans">
-                KKNHub v1.1 - Platform Rekrutmen Terbuka KKN UGM. Seluruh hak cipta dilindungi undang-undang.
+
+            <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 font-sans">
+                <div>&copy; 2026 Universitas Gadjah Mada. KKNHub v1.1. Seluruh hak cipta dilindungi undang-undang.</div>
+                <div class="flex gap-4 text-slate-400">
+                    <a href="{{ route('catalog.index') }}" class="hover:text-amber-300 transition">Katalog OPREC</a>
+                    <a href="{{ route('catalog.index') }}#panduan" class="hover:text-amber-300 transition">Panduan Rekrutmen</a>
+                    <a href="#kontak-kkn" class="hover:text-amber-300 transition">Narahubung</a>
+                </div>
             </div>
         </div>
     </footer>
