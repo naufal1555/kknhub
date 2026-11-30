@@ -28,6 +28,13 @@ class CatalogManagementController extends Controller
     public function index(): View
     {
         $team = $this->getPicTeam();
+
+        // Sinkronisasi otomatis: Jika tim belum memiliki katalog, inisialisasi katalog perdana
+        if ($team->catalogs()->count() === 0) {
+            app(\App\Services\KknCatalogInitializationService::class)->initializeTeamCatalog($team);
+            $team->refresh();
+        }
+
         $catalogs = $team->catalogs()->with('divisions')->latest()->get();
 
         $catalogStats = [];

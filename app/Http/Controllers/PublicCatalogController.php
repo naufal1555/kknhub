@@ -12,6 +12,15 @@ class PublicCatalogController extends Controller
 {
     public function index(Request $request): View
     {
+        // Sinkronisasi otomatis: Pastikan semua tim KKN yang telah diverifikasi memiliki katalog publik
+        $uninitializedTeams = \App\Models\KknTeam::doesntHave('catalogs')->get();
+        if ($uninitializedTeams->isNotEmpty()) {
+            $service = app(\App\Services\KknCatalogInitializationService::class);
+            foreach ($uninitializedTeams as $uninitializedTeam) {
+                $service->initializeTeamCatalog($uninitializedTeam);
+            }
+        }
+
         $search = $request->query('q');
         $location = $request->query('location');
 

@@ -53,6 +53,9 @@ class AdminPicVerificationController extends Controller
             // 3. Naikkan role pengguna menjadi PIC
             $user = User::findOrFail($registration->user_id);
             $user->update(['role' => 'pic']);
+
+            // 4. Inisialisasi otomatis katalog OPREC perdana dan divisi klaster resmi UGM
+            app(\App\Services\KknCatalogInitializationService::class)->initializeTeamCatalog($team);
         });
 
         return back()->with('success', "Registrasi PIC untuk tim {$registration->proposed_team_name} berhasil disetujui.");

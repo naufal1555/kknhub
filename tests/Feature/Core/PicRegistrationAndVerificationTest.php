@@ -89,9 +89,48 @@ class PicRegistrationAndVerificationTest extends TestCase
             'pic_user_id' => $mahasiswa->id,
         ]);
 
+        // Verifikasi katalog OPREC perdana otomatis dibuat dengan status published
+        $this->assertDatabaseHas('oprec_catalogs', [
+            'team_id' => $registration->team_id,
+            'status' => 'published',
+        ]);
+
+        // Verifikasi 4 divisi klaster standar UGM otomatis diinisialisasi
+        $team = \App\Models\KknTeam::find($registration->team_id);
+        $catalog = $team->catalogs()->first();
+        $this->assertNotNull($catalog);
+        $this->assertEquals(4, $catalog->divisions()->count());
+        $this->assertDatabaseHas('divisions', [
+            'catalog_id' => $catalog->id,
+            'name' => 'Klaster Sains & Teknologi (Saintek)',
+        ]);
+
         // Verifikasi role pemohon naik menjadi PIC
         $mahasiswa->refresh();
         $this->assertEquals('pic', $mahasiswa->role);
+
+        // Verifikasi saat PIC membuka dashboard kelola OPREC, katalog langsung terdeteksi
+        $picPanelResponse = $this->actingAs($mahasiswa)->get(route('pic.catalogs.index'));
+        $picPanelResponse->assertOk();
+        $picPanelResponse->assertSee('KKN Kulon Progo Sejahtera');
+        $picPanelResponse->assertSee('4 Divisi');
+        $picPanelResponse->assertSee('20 Mahasiswa');
+
+        // Verifikasi saat PIC melihat detail katalog, 4 divisi resmi tampil
+        $picDetailResponse = $this->actingAs($mahasiswa)->get(route('pic.catalogs.show', $catalog->id));
+        $picDetailResponse->assertOk();
+        $picDetailResponse->assertSee('Klaster Sains & Teknologi (Saintek)');
+        $picDetailResponse->assertSee('Klaster Sosial & Humaniora (Soshum)');
+
+        // Verifikasi di katalog publik (/catalog), tim langsung tampil dan dapat diakses mahasiswa
+        $publicCatalogResponse = $this->get(route('catalog.index'));
+        $publicCatalogResponse->assertOk();
+        $publicCatalogResponse->assertSee('KKN Kulon Progo Sejahtera');
+
+        // Verifikasi detail katalog publik memuat divisi dan kuota untuk pendaftaran
+        $publicDetailResponse = $this->get(route('catalog.show', $catalog->id));
+        $publicDetailResponse->assertOk();
+        $publicDetailResponse->assertSee('Klaster Sains & Teknologi (Saintek)');
     }
 
     public function test_admin_can_reject_pic_registration_with_reason(): void
