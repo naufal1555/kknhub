@@ -102,13 +102,17 @@ class StudentApplicationController extends Controller
         $document = ApplicationDocument::with('application.team')->findOrFail($documentId);
         $user = Auth::user();
 
-        // Otorisasi akses dokumen: Mahasiswa pemilik lamaran, PIC tim terkait, atau Admin
-        $isOwner = $document->application->user_id === $user->id;
-        $isPic = $document->application->team->pic_user_id === $user->id;
+        if (!$document->application || !$document->application->team) {
+            abort(404, 'Data lamaran atau tim terkait dokumen ini tidak ditemukan.');
+        }
+
+        // Otorisasi akses dokumen ketat: Mahasiswa pemilik lamaran, PIC tim terkait, atau Admin
+        $isOwner = (int) $document->application->user_id === (int) $user->id;
+        $isPic = (int) $document->application->team->pic_user_id === (int) $user->id;
         $isAdmin = $user->isAdmin();
 
         if (!$isOwner && !$isPic && !$isAdmin) {
-            abort(403, 'Anda tidak memiliki hak akses untuk melihat dokumen ini.');
+            abort(403, 'Anda tidak memiliki hak akses untuk melihat atau mengunduh dokumen ini.');
         }
 
         $disk = config('filesystems.default');
