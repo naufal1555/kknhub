@@ -195,7 +195,7 @@
     <!-- Bagian Panduan Rekrutmen Terbuka KKN-PPM UGM -->
     <div id="panduan" class="scroll-mt-28 bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-8">
         <div class="border-b border-slate-200 pb-5">
-            <span class="inline-block text-[10px] font-heading font-bold tracking-widest uppercase text-[#083d62] bg-[#083d62]/10 px-3 py-1 rounded-full border border-[#083d62]/20 mb-2">
+            <span class="inline-block text-[10px] font-heading font-bold tracking-widest uppercase text-[#083d62] bg-slate-100 px-3 py-1 rounded-full border border-slate-200 mb-2">
                 STANDAR OPERASIONAL PROSEDUR (SOP) RESMI
             </span>
             <h2 class="text-2xl sm:text-3xl font-heading font-extrabold text-slate-900 tracking-tight">
@@ -214,53 +214,53 @@
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <!-- Langkah 1 -->
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 hover:bg-slate-50 transition">
-                    <div class="w-8 h-8 rounded-lg bg-[#083d62] text-white font-heading font-bold text-xs flex items-center justify-center shadow-sm">
+                <div class="p-5 rounded-xl border border-slate-200 bg-white space-y-3 hover:border-[#083d62]/40 hover:shadow-sm transition">
+                    <div class="w-8 h-8 rounded-lg bg-[#083d62] text-white font-heading font-bold text-xs flex items-center justify-center shadow-xs">
                         01
                     </div>
-                    <h4 class="font-heading font-bold text-slate-900 text-xs sm:text-sm">
+                    <h4 class="font-heading font-bold text-slate-900 text-sm">
                         Otentikasi Akun Resmi
                     </h4>
-                    <p class="text-slate-600 text-[11px] leading-relaxed font-sans">
+                    <p class="text-slate-600 text-xs leading-relaxed font-sans">
                         Masuk ke portal KKNHub menggunakan email resmi UGM (<span class="font-semibold text-slate-700">@mail.ugm.ac.id</span>). Data NIM, fakultas, dan jurusan akan tersinkronisasi otomatis.
                     </p>
                 </div>
 
                 <!-- Langkah 2 -->
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 hover:bg-slate-50 transition">
-                    <div class="w-8 h-8 rounded-lg bg-[#083d62] text-white font-heading font-bold text-xs flex items-center justify-center shadow-sm">
+                <div class="p-5 rounded-xl border border-slate-200 bg-white space-y-3 hover:border-[#083d62]/40 hover:shadow-sm transition">
+                    <div class="w-8 h-8 rounded-lg bg-[#083d62] text-white font-heading font-bold text-xs flex items-center justify-center shadow-xs">
                         02
                     </div>
-                    <h4 class="font-heading font-bold text-slate-900 text-xs sm:text-sm">
+                    <h4 class="font-heading font-bold text-slate-900 text-sm">
                         Pilih Tim & Divisi
                     </h4>
-                    <p class="text-slate-600 text-[11px] leading-relaxed font-sans">
+                    <p class="text-slate-600 text-xs leading-relaxed font-sans">
                         Telusuri katalog OPREC aktif, periksa target lokasi pengabdian, deskripsi tugas, persyaratan kualifikasi divisi, dan sisa kuota yang tersedia secara real-time.
                     </p>
                 </div>
 
                 <!-- Langkah 3 -->
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 hover:bg-slate-50 transition">
-                    <div class="w-8 h-8 rounded-lg bg-[#083d62] text-white font-heading font-bold text-xs flex items-center justify-center shadow-sm">
+                <div class="p-5 rounded-xl border border-slate-200 bg-white space-y-3 hover:border-[#083d62]/40 hover:shadow-sm transition">
+                    <div class="w-8 h-8 rounded-lg bg-[#083d62] text-white font-heading font-bold text-xs flex items-center justify-center shadow-xs">
                         03
                     </div>
-                    <h4 class="font-heading font-bold text-slate-900 text-xs sm:text-sm">
+                    <h4 class="font-heading font-bold text-slate-900 text-sm">
                         Unggah Berkas PDF
                     </h4>
-                    <p class="text-slate-600 text-[11px] leading-relaxed font-sans">
+                    <p class="text-slate-600 text-xs leading-relaxed font-sans">
                         Unggah Curriculum Vitae (CV) wajib berformat PDF (maks. 5 MB) dan portofolio opsional (maks. 10 MB). Seluruh berkas disimpan terenkripsi dan terlindungi.
                     </p>
                 </div>
 
                 <!-- Langkah 4 -->
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 hover:bg-slate-50 transition">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-700 text-white font-heading font-bold text-xs flex items-center justify-center shadow-sm">
+                <div class="p-5 rounded-xl border border-slate-200 bg-white space-y-3 hover:border-[#083d62]/40 hover:shadow-sm transition">
+                    <div class="w-8 h-8 rounded-lg bg-[#083d62] text-white font-heading font-bold text-xs flex items-center justify-center shadow-xs">
                         04
                     </div>
-                    <h4 class="font-heading font-bold text-slate-900 text-xs sm:text-sm">
+                    <h4 class="font-heading font-bold text-slate-900 text-sm">
                         Seleksi & Auto-Cancel
                     </h4>
-                    <p class="text-slate-600 text-[11px] leading-relaxed font-sans">
+                    <p class="text-slate-600 text-xs leading-relaxed font-sans">
                         Pantau status di menu <span class="font-semibold text-slate-700">Riwayat Lamaran</span>. Begitu diterima di satu tim KKN, seluruh lamaran pending di tim lain otomatis dibatalkan sistem.
                     </p>
                 </div>
@@ -270,33 +270,29 @@
         <!-- Panduan Khusus PIC & Kebijakan Kuota -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
             <!-- Box PIC -->
-            <div class="p-5 rounded-xl border border-sky-100 bg-sky-50/50 space-y-3">
-                <h4 class="font-heading font-bold text-[#083d62] text-sm flex items-center gap-2">
-                    <svg class="w-4 h-4 text-[#083d62]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                    </svg>
+            <div class="p-6 rounded-xl border border-slate-200 bg-white shadow-xs space-y-3.5">
+                <h4 class="font-heading font-bold text-slate-900 text-sm flex items-center gap-2">
+                    <span class="w-1.5 h-4 bg-[#083d62] rounded-full inline-block"></span>
                     Panduan Bagi Koordinator Mahasiswa (PIC Tim KKN)
                 </h4>
-                <ul class="text-[11px] text-slate-700 font-sans space-y-2 list-disc list-inside leading-relaxed">
-                    <li><strong class="font-semibold">Registrasi PIC Bebas Daerah:</strong> Mahasiswa dapat mendaftar menjadi PIC untuk daerah manapun melalui formulir <a href="{{ route('pic.register') }}" class="text-[#083d62] underline font-semibold">Daftar Menjadi PIC KKN</a>.</li>
-                    <li><strong class="font-semibold">Verifikasi Admin:</strong> Admin DPKM UGM akan memverifikasi profil tim dan mengaktifkan akun menjadi PIC resmi.</li>
-                    <li><strong class="font-semibold">Publikasi OPREC:</strong> Susun katalog OPREC, tentukan divisi serta alokasi kuota, lalu ajukan hingga disetujui berstatus <em>Published</em>.</li>
-                    <li><strong class="font-semibold">Seleksi Berkas Transparan:</strong> Tinjau dan unduh berkas CV pelamar secara privat serta terima kandidat terbaik sesuai kuota.</li>
+                <ul class="text-xs text-slate-600 font-sans space-y-2.5 list-disc list-inside leading-relaxed">
+                    <li><strong class="font-semibold text-slate-800">Registrasi PIC Bebas Daerah:</strong> Mahasiswa dapat mendaftar menjadi PIC untuk daerah manapun melalui formulir <a href="{{ route('pic.register') }}" class="text-[#083d62] underline font-semibold">Daftar Menjadi PIC KKN</a>.</li>
+                    <li><strong class="font-semibold text-slate-800">Verifikasi Admin:</strong> Admin DPKM UGM akan memverifikasi profil tim dan mengaktifkan akun menjadi PIC resmi.</li>
+                    <li><strong class="font-semibold text-slate-800">Publikasi OPREC:</strong> Susun draf katalog OPREC, tentukan divisi serta alokasi kuota, lalu ajukan hingga disetujui berstatus <em>Published</em>.</li>
+                    <li><strong class="font-semibold text-slate-800">Seleksi Berkas Transparan:</strong> Tinjau dan unduh berkas CV pelamar secara privat serta terima kandidat terbaik sesuai kuota.</li>
                 </ul>
             </div>
 
             <!-- Box Kebijakan & Aturan Kuota -->
-            <div class="p-5 rounded-xl border border-amber-100 bg-amber-50/50 space-y-3">
-                <h4 class="font-heading font-bold text-amber-900 text-sm flex items-center gap-2">
-                    <svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                    </svg>
-                    Kebijakan Sistem & Perlindungan Kuota
+            <div class="p-6 rounded-xl border border-slate-200 bg-white shadow-xs space-y-3.5">
+                <h4 class="font-heading font-bold text-slate-900 text-sm flex items-center gap-2">
+                    <span class="w-1.5 h-4 bg-slate-700 rounded-full inline-block"></span>
+                    Kebijakan Sistem & Perlindungan Kuota Resmi
                 </h4>
-                <ul class="text-[11px] text-slate-700 font-sans space-y-2 list-disc list-inside leading-relaxed">
-                    <li><strong class="font-semibold">Pencegahan Over-Quota:</strong> Sistem menggunakan kunci transaksi atomik basis data, menjamin tidak ada divisi yang dapat menerima pelamar melebihi kuota resmi.</li>
-                    <li><strong class="font-semibold">Kerahasiaan Berkas Pribadi:</strong> Berkas CV dan dokumen pelamar hanya dapat dilihat oleh pelamar sendiri dan PIC tim terkait.</li>
-                    <li><strong class="font-semibold">Aturan Satu Penerimaan:</strong> Mahasiswa hanya dapat diterima di 1 (satu) tim KKN. Sistem akan membebaskan slot di tim lain untuk memberi kesempatan merata bagi mahasiswa lain.</li>
+                <ul class="text-xs text-slate-600 font-sans space-y-2.5 list-disc list-inside leading-relaxed">
+                    <li><strong class="font-semibold text-slate-800">Pencegahan Over-Quota:</strong> Sistem menggunakan kunci transaksi atomik basis data, menjamin tidak ada divisi yang dapat menerima pelamar melebihi kuota resmi.</li>
+                    <li><strong class="font-semibold text-slate-800">Kerahasiaan Berkas Pribadi:</strong> Berkas CV dan dokumen pelamar hanya dapat dilihat oleh pelamar sendiri dan PIC tim terkait.</li>
+                    <li><strong class="font-semibold text-slate-800">Aturan Satu Penerimaan:</strong> Mahasiswa hanya dapat diterima di 1 (satu) tim KKN. Sistem akan membebaskan slot di tim lain untuk memberi kesempatan merata bagi mahasiswa lain.</li>
                 </ul>
             </div>
         </div>
