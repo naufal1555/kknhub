@@ -31,16 +31,13 @@ jobs:
       - name: Generate Key
         run: php artisan key:generate
 
+      - name: Create SQLite Database
+        run: touch database/database.sqlite
+
       - name: Run Migrations
-        env:
-          DB_CONNECTION: sqlite
-          DB_DATABASE: ':memory:'
-        run: php artisan migrate --force
+        run: php artisan migrate:fresh --force
 
       - name: Execute Tests
-        env:
-          DB_CONNECTION: sqlite
-          DB_DATABASE: ':memory:'
         run: ./vendor/bin/phpunit
 
   deploy:
