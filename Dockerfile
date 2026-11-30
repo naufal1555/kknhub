@@ -1,12 +1,15 @@
 # Multi-stage Dockerfile untuk KKNHub Laravel Production di Render.com & PostgreSQL
-FROM php:8.3-fpm-alpine AS base
+FROM php:8.5-fpm-alpine AS base
 
 # Install system dependencies & PostgreSQL development libraries
+# Catatan PHP 8.5: OPcache kini wajib dan sudah ter-compile di dalam PHP,
+# tidak lagi menghasilkan modules/opcache.so. Menyertakannya di
+# docker-php-ext-install membuat build gagal ("cp: can't stat 'modules/*'",
+# Makefile:89 install-modules). Pengaturan tetap jalan lewat docker/opcache.ini.
 RUN apk add --no-cache \
     nginx \
     curl \
-    postgresql-dev \
-    postgresql-client \
+    libpq-dev \
     libpng-dev \
     libxml2-dev \
     libzip-dev \
@@ -27,8 +30,7 @@ RUN apk add --no-cache \
         bcmath \
         gd \
         zip \
-        intl \
-        opcache
+        intl
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
