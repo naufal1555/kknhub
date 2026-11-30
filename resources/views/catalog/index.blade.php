@@ -24,25 +24,31 @@
                     Eksplorasi posisi divisi tim KKN, persyaratan kualifikasi, kuota real-time, dan ajukan lamaran resmi Anda menggunakan akun email resmi @ugm.ac.id.
                 </p>
             </div>
-            @auth
-                @if(auth()->user()->isAdmin())
-                    <a href="{{ route('admin.catalogs.index') }}" class="px-5 py-3 bg-amber-400 hover:bg-amber-300 text-slate-900 font-heading font-bold text-xs rounded-xl shadow-lg transition whitespace-nowrap border border-amber-200">
-                        Panel Moderasi Admin
-                    </a>
-                @elseif(auth()->user()->isPic())
-                    <a href="{{ route('pic.dashboard') }}" class="px-5 py-3 bg-sky-400 hover:bg-sky-300 text-slate-900 font-heading font-bold text-xs rounded-xl shadow-lg transition whitespace-nowrap border border-sky-200">
-                        Kelola OPREC Tim PIC
-                    </a>
-                @else
-                    <a href="{{ route('applications.history') }}" class="px-5 py-3 bg-white hover:bg-slate-100 text-[#083d62] font-heading font-bold text-xs rounded-xl shadow-lg transition whitespace-nowrap border border-white/60">
-                        Cek Status Lamaran Anda
-                    </a>
-                @endif
-            @else
-                <a href="{{ route('login') }}" class="px-5 py-3 bg-white hover:bg-slate-100 text-[#083d62] font-heading font-bold text-xs rounded-xl shadow-lg transition whitespace-nowrap border border-white/60">
-                    Masuk Akun UGM
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <a href="#panduan" class="px-5 py-3 bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-xs rounded-xl shadow-md transition whitespace-nowrap border border-white/30 backdrop-blur-sm flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    Baca Panduan OPREC
                 </a>
-            @endauth
+                @auth
+                    @if(auth()->user()->isAdmin())
+                        <a href="{{ route('admin.catalogs.index') }}" class="px-5 py-3 bg-amber-400 hover:bg-amber-300 text-slate-900 font-heading font-bold text-xs rounded-xl shadow-lg transition whitespace-nowrap border border-amber-200 text-center">
+                            Panel Moderasi Admin
+                        </a>
+                    @elseif(auth()->user()->isPic())
+                        <a href="{{ route('pic.dashboard') }}" class="px-5 py-3 bg-sky-400 hover:bg-sky-300 text-slate-900 font-heading font-bold text-xs rounded-xl shadow-lg transition whitespace-nowrap border border-sky-200 text-center">
+                            Kelola OPREC Tim PIC
+                        </a>
+                    @else
+                        <a href="{{ route('applications.history') }}" class="px-5 py-3 bg-white hover:bg-slate-100 text-[#083d62] font-heading font-bold text-xs rounded-xl shadow-lg transition whitespace-nowrap border border-white/60 text-center">
+                            Cek Status Lamaran Anda
+                        </a>
+                    @endif
+                @else
+                    <a href="{{ route('login') }}" class="px-5 py-3 bg-white hover:bg-slate-100 text-[#083d62] font-heading font-bold text-xs rounded-xl shadow-lg transition whitespace-nowrap border border-white/60 text-center">
+                        Masuk Akun UGM
+                    </a>
+                @endauth
+            </div>
         </div>
     </div>
 

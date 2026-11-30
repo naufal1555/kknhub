@@ -65,6 +65,10 @@
                         Katalog OPREC
                     </a>
 
+                    <a href="{{ route('catalog.index') }}#panduan" class="whitespace-nowrap hover:text-amber-300 transition-colors py-1 text-white/90">
+                        Panduan Rekrutmen
+                    </a>
+
                     @auth
                         {{-- Menu Khusus Mahasiswa --}}
                         @if(auth()->user()->isMahasiswa())
@@ -101,14 +105,11 @@
                                 Moderasi Katalog
                             </a>
                         @endif
-                    @else
-                        <a href="{{ route('catalog.index') }}#panduan" class="whitespace-nowrap hover:text-amber-300 transition-colors py-1 text-white/90">
-                            Panduan Rekrutmen
-                        </a>
-                        <a href="#kontak-kkn" class="whitespace-nowrap hover:text-amber-300 transition-colors py-1 text-white/90">
-                            Narahubung
-                        </a>
                     @endauth
+
+                    <a href="#kontak-kkn" class="whitespace-nowrap hover:text-amber-300 transition-colors py-1 text-white/90">
+                        Narahubung
+                    </a>
                 </nav>
 
                 <!-- Sisi Kanan: Baris Ganda (Utilitas Media Sosial di Atas & Status Akun di Bawah) -->
@@ -217,6 +218,9 @@
             <a href="{{ route('catalog.index') }}" class="block py-1.5 text-white hover:text-amber-300 {{ request()->routeIs('catalog.*') ? 'font-semibold text-amber-300' : '' }}">
                 Katalog OPREC
             </a>
+            <a href="{{ route('catalog.index') }}#panduan" class="block py-1.5 text-white hover:text-amber-300">
+                Panduan Rekrutmen
+            </a>
             @auth
                 @if(auth()->user()->isMahasiswa())
                     <a href="{{ route('applications.history') }}" class="block py-1.5 text-white hover:text-amber-300">
@@ -256,16 +260,13 @@
                     </form>
                 </div>
             @else
-                <a href="{{ route('catalog.index') }}#panduan" class="block py-1.5 text-white hover:text-amber-300">
-                    Panduan Rekrutmen
-                </a>
-                <a href="#kontak-kkn" class="block py-1.5 text-white hover:text-amber-300">
-                    Narahubung
-                </a>
                 <a href="{{ route('login') }}" class="block py-1.5 text-amber-300 font-semibold">
                     Masuk Akun UGM
                 </a>
             @endauth
+            <a href="#kontak-kkn" class="block py-1.5 text-white/80 hover:text-amber-300 border-t border-white/10 pt-2">
+                Narahubung & Bantuan
+            </a>
         </div>
     </header>
 
