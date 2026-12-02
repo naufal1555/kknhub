@@ -32,6 +32,14 @@
             <a href="{{ route('pic.catalogs.edit', $catalog->id) }}" class="px-3.5 py-2 border border-slate-300 rounded-xl text-xs font-heading font-semibold text-slate-700 hover:bg-slate-50 bg-white transition shadow-sm">
                 Edit Info
             </a>
+            <form action="{{ route('pic.catalogs.destroy', $catalog->id) }}" method="POST"
+                  onsubmit="return confirm('Hapus permanen katalog ini beserta seluruh divisi dan lamaran mahasiswa yang terkait? Tindakan ini tidak bisa dibatalkan.');">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="px-3.5 py-2 border border-rose-300 text-rose-700 hover:bg-rose-50 bg-white rounded-xl text-xs font-heading font-semibold transition shadow-sm">
+                    Hapus Katalog
+                </button>
+            </form>
         </div>
     </div>
 

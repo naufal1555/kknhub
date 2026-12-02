@@ -118,6 +118,16 @@
                                     Tinjau Proposal
                                 </a>
                             @endif
+
+                            {{-- Hapus permanen: berlaku untuk semua status, termasuk katalog yang sudah published --}}
+                            <form action="{{ route('admin.catalogs.destroy', $catalog->id) }}" method="POST" class="inline mt-2"
+                                  onsubmit="return confirm('Hapus permanen katalog ini beserta seluruh divisi dan lamaran mahasiswa yang terkait? Tindakan ini tidak bisa dibatalkan.');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="px-3 py-1.5 border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-heading font-semibold rounded-lg transition">
+                                    Hapus
+                                </button>
+                            </form>
                         </td>
                     </tr>
                 @empty

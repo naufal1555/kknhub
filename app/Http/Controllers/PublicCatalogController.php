@@ -12,14 +12,11 @@ class PublicCatalogController extends Controller
 {
     public function index(Request $request): View
     {
-        // Sinkronisasi otomatis: Pastikan semua tim KKN yang telah diverifikasi memiliki katalog publik
-        $uninitializedTeams = \App\Models\KknTeam::doesntHave('catalogs')->get();
-        if ($uninitializedTeams->isNotEmpty()) {
-            $service = app(\App\Services\KknCatalogInitializationService::class);
-            foreach ($uninitializedTeams as $uninitializedTeam) {
-                $service->initializeTeamCatalog($uninitializedTeam);
-            }
-        }
+        // Catatan: inisialisasi katalog untuk tim yang belum punya katalog TIDAK dilakukan
+        // di sini. Backfill tim lama ditangani migrasi 2026_01_01_000005, sedangkan tim baru
+        // dibuatkan katalog saat registrasi PIC disetujui (AdminPicVerificationController).
+        // Menjalankannya di GET publik akan membuat katalog yang sudah dihapus (fitur hapus
+        // katalog admin/PIC) tercipta kembali setiap kali halaman katalog dibuka.
 
         $search = $request->query('q');
         $location = $request->query('location');

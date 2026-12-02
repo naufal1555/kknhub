@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Application;
 use App\Models\OprecCatalog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -73,5 +74,31 @@ class AdminCatalogModerationController extends Controller
         ]);
 
         return redirect()->route('admin.catalogs.index')->with('success', "Katalog '{$catalog->title}' telah ditolak dengan catatan evaluasi.");
+    }
+
+    /**
+     * Hapus permanen katalog OPREC (termasuk divisi dan lamaran yang terkait).
+     * Administrator boleh menghapus katalog pada status apa pun, termasuk yang
+     * sudah terpublikasi.
+     */
+    public function destroy(int $id): RedirectResponse
+    {
+        $catalog = OprecCatalog::with('divisions')->findOrFail($id);
+
+        $title = $catalog->title;
+        $divisionIds = $catalog->divisions->pluck('id');
+
+        $applicationCount = $divisionIds->isEmpty()
+            ? 0
+            : Application::whereIn('division_id', $divisionIds)->count();
+
+        $catalog->delete();
+
+        $message = "Katalog '{$title}' berhasil dihapus permanen.";
+        if ($applicationCount > 0) {
+            $message .= " {$applicationCount} lamaran mahasiswa yang terkait ikut terhapus.";
+        }
+
+        return redirect()->route('admin.catalogs.index')->with('success', $message);
     }
 }

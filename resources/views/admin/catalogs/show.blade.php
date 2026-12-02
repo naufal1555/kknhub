@@ -165,5 +165,24 @@
             Katalog ini saat ini berstatus <span class="font-heading font-bold uppercase">{{ str_replace('_', ' ', $catalog->status) }}</span>. Aksi moderasi hanya aktif saat status PENDING APPROVAL.
         </div>
     @endif
+
+    {{-- Hapus permanen: tersedia untuk semua status, termasuk katalog yang sudah published --}}
+    <div class="bg-white border border-rose-200 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+            <h3 class="font-heading font-bold text-rose-900 text-sm">Hapus Katalog Permanen</h3>
+            <p class="text-xs font-sans text-rose-700 mt-1 max-w-xl">
+                Katalog, seluruh divisi, dan lamaran mahasiswa yang terkait akan dihapus dari database dan tidak bisa dikembalikan.
+                Gunakan bila katalog ini memang harus dibatalkan, bukan sekadar ditutup.
+            </p>
+        </div>
+        <form action="{{ route('admin.catalogs.destroy', $catalog->id) }}" method="POST"
+              onsubmit="return confirm('Hapus permanen katalog ini beserta seluruh divisi dan lamaran mahasiswa yang terkait? Tindakan ini tidak bisa dibatalkan.');">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-heading font-bold shadow-sm transition whitespace-nowrap">
+                Hapus Katalog Ini
+            </button>
+        </form>
+    </div>
 </div>
 @endsection

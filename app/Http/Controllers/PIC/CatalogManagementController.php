@@ -191,4 +191,30 @@ class CatalogManagementController extends Controller
 
         return back()->with('success', 'Katalog OPREC berhasil ditutup.');
     }
+
+    /**
+     * Hapus permanen katalog OPREC milik tim PIC ini, termasuk katalog yang
+     * sudah terpublikasi. Divisi dan lamaran terkait ikut terhapus.
+     */
+    public function destroy(int $id): RedirectResponse
+    {
+        $team = $this->getPicTeam();
+        $catalog = $team->catalogs()->with('divisions')->findOrFail($id);
+
+        $title = $catalog->title;
+        $divisionIds = $catalog->divisions->pluck('id');
+
+        $applicationCount = $divisionIds->isEmpty()
+            ? 0
+            : Application::whereIn('division_id', $divisionIds)->count();
+
+        $catalog->delete();
+
+        $message = "Katalog '{$title}' berhasil dihapus permanen.";
+        if ($applicationCount > 0) {
+            $message .= " {$applicationCount} lamaran mahasiswa yang terkait ikut terhapus.";
+        }
+
+        return redirect()->route('pic.catalogs.index')->with('success', $message);
+    }
 }

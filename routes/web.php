@@ -62,6 +62,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/catalogs/{id}', [CatalogManagementController::class, 'update'])->name('catalogs.update');
         Route::post('/catalogs/{id}/submit-approval', [CatalogManagementController::class, 'submitApproval'])->name('catalogs.submit-approval');
         Route::post('/catalogs/{id}/close', [CatalogManagementController::class, 'closeManually'])->name('catalogs.close');
+        Route::delete('/catalogs/{id}', [CatalogManagementController::class, 'destroy'])->name('catalogs.destroy');
 
         // Pengelolaan Divisi & Kuota
         Route::post('/catalogs/{id}/divisions', [DivisionManagementController::class, 'store'])->name('divisions.store');
@@ -87,5 +88,6 @@ Route::middleware('auth')->group(function () {
         Route::get('/catalogs/{id}', [AdminCatalogModerationController::class, 'show'])->name('catalogs.show');
         Route::post('/catalogs/{id}/approve', [AdminCatalogModerationController::class, 'approve'])->name('catalogs.approve');
         Route::post('/catalogs/{id}/reject', [AdminCatalogModerationController::class, 'reject'])->name('catalogs.reject');
+        Route::delete('/catalogs/{id}', [AdminCatalogModerationController::class, 'destroy'])->name('catalogs.destroy');
     });
 });
